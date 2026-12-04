@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "extractor_version": "0.1.0",
+  "job_id": "8f9c208844c04ec09c67bb615dccaa60",
+  "subject": {
+    "id": "Q7156",
+    "label": "FC Barcelona"
+  },
+  "destination": {
+    "project": "sample",
+    "club_id": 81,
+    "club_name": "FC Barcelona",
+    "competition": "PD",
+    "season": 2026
+  },
+  "topics": [
+    "stadium"
+  ],
+  "entities": [
+    {
+      "id": "Q7156",
+      "label": "FC Barcelona"
+    }
+  ],
+  "claims": [
+    {
+      "subject": "Q7156",
+      "predicate": "home_ground",
+      "value": "Camp Nou",
+      "object": null,
+      "topic": "stadium",
+      "status": "accepted",
+      "valid_at": null,
+      "source": {
+        "title": "FC Barcelona",
+        "pageid": 68187,
+        "language": "en",
+        "revision": 1388972622,
+        "url": "https://en.wikipedia.org/wiki/Special:PermanentLink/1388972622",
+        "attribution": "Wikipedia contributors · CC BY-SA 4.0",
+        "checked": "2026-12-04T14:05:22.060143+00:00",
+        "section": "Infobox",
+        "passage": "Stadium | Camp Nou"
+      }
+    }
+  ],
+  "gaps": []
+}
