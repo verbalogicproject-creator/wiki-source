@@ -39,8 +39,17 @@ Compare two finished jobs for the same scope with `W diff NEW_JOB PREVIOUS_JOB`.
 
 ### Optional MCP discovery
 
-To connect ProfessionalWiki's hosted or local MCP service use its documented read configuration for the relevant Wikipedia edition. For the upstream stdio package, register a version you have reviewed with `codex mcp add mediawiki -- npx -y @professional-wiki/mediawiki-mcp-server@VERSION` (replace VERSION with a release number). If using a custom provider config, add `--env CONFIG=/absolute/path/to/config.json` before the double dash. Use anonymous wiki access. Check `codex mcp list` and open a new session. Use page search and page history; use the helper's pinned read to produce the actual receipt. `codex mcp remove mediawiki` removes the optional registration. The core release does not require Node.js or install the MCP automatically.
+The skill ships ProfessionalWiki’s MediaWiki MCP 0.24.0 integration with a lockfile, a stdio launcher, and an anonymous read-only English Wikipedia configuration. From the skill checkout run:
+
+```sh
+npm ci --prefix mcp
+codex mcp add wiki-source-mediawiki -- "$PWD/mcp/start.sh"
+```
+
+Open a fresh session for search-page, get-page-history and get-revision. Use the pinned reader to record the selected passage. Remove the registration with `codex mcp remove wiki-source-mediawiki`.
 
 ### Troubleshooting
 
 If the server connection fails, check the configured loopback port and run status/resume in the original job store. Re-run finish once the Football-AI service is up. If a local team name maps to several pages, resolve its provider ID and exact Wikipedia identity; repeat start with explicit subject confirmation only after the user resolves the ambiguity. For an archived season, label the provider roster with its season and current Wikipedia evidence with its observation date. For an empty topic, write a gap and continue independent topics. An unavailable API key affects provider lookups; Wikipedia requires no key.
+
+The npm distribution of the MediaWiki server and its upstream MIT license are included under `mcp/vendor/`. The lockfile pins its transitive dependencies.

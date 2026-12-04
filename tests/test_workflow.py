@@ -89,6 +89,31 @@ class Jobs(unittest.TestCase):
                 self.topic("stadium", [self.claim | bad], [])
         self.assertEqual(len(self.runjob("resume")["receipt"]["pending"]), 2)
 
+    def test_plain_text_targets_are_resolved_individually(self):
+        sentence = "Milan has rivalries with Inter, United and Rovers."
+        source = dict(self.page, entity="Q1543", title="Milan", revision=999)
+        with patch.object(w, "resolve", return_value=source), patch.object(
+            w, "pinned", return_value=passages("<p>" + sentence + "</p>")
+        ):
+            self.runjob("read", title="Milan", offset=0, count=1, find="")
+        entities = [
+            dict(id="Q631", label="FC Internazionale Milano", aliases=["Inter"]),
+            dict(id="Q1", label="Northern United", aliases=["United"]),
+            dict(id="Q2", label="Southern United", aliases=["United"]),
+        ]
+        claims = [dict(subject="Q1543", predicate="rival_of", value=name,
+                       title="Milan", block=0, passage=sentence,
+                       target_label=name, status="accepted")
+                  for name in ("Inter", "United", "Rovers")]
+        spec = dict(subject=dict(id="Q1543", label="Milan"), topics=["rivals"], limits={})
+        w.record(self.db, self.job, spec, "rivals", dict(entities=entities, claims=claims))
+        result = w.bundle(self.db, self.job, spec)
+        self.assertEqual([(c["object"], c["status"]) for c in result["claims"]],
+                         [("Q631", "accepted"), (None, "review"), (None, "review")])
+        self.assertEqual([g["reason"] for g in result["gaps"]],
+                         ["United (Q1, Q2)", "Rovers (no mapped identity)"])
+        self.assertTrue(all(c["source"]["passage"] == sentence for c in result["claims"]))
+
     def test_review_is_recorded_separately(self):
         self.topic("stadium", [self.claim | dict(status="review")], [])
         self.topic("heroes", [], ["Unverified"])

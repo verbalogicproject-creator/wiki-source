@@ -10,7 +10,7 @@ from urllib.error import HTTPError
 from html.parser import HTMLParser
 from dataclasses import dataclass, field
 
-VERSION = "0.1.0"
+VERSION = "0.2.0"
 
 
 def now():

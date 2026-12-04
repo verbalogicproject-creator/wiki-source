@@ -139,6 +139,12 @@ def record(db, job, spec, topic, proposal):
         raise ValueError("Topic outside this job")
     entities = {e["id"]: e["label"] for e in proposal.get("entities", [])}
     entities[spec["subject"]["id"]] = spec["subject"]["label"]
+    # Aliases come from separately identified destination entities in this job.
+    aliases = {}
+    for entity in proposal.get("entities", []):
+        for label in [entity["label"], *entity.get("aliases", [])]:
+            aliases.setdefault(" ".join(label.casefold().split()), set()).add(entity["id"])
+    target_gaps = []
     claims = []
     for c in proposal.get("claims", []):
         if c["subject"] not in entities or (
@@ -155,6 +161,22 @@ def record(db, job, spec, topic, proposal):
         if status not in ("accepted", "review"):
             raise ValueError("Unknown publication status")
         s = evidence(db, job, c["title"], c["block"], c["passage"])
+        target = c.get("target_label")
+        object_id = c.get("object")
+        if target is not None:
+            if not isinstance(target, str) or not target.strip() or not re.search(
+                r"(?<!\w)" + re.escape(target) + r"(?!\w)", s["passage"], re.I
+            ):
+                raise ValueError("Target label must occur in the pinned passage")
+            candidates = aliases.get(" ".join(target.casefold().split()), set())
+            if object_id and object_id not in candidates:
+                raise ValueError("Explicit identity disagrees with the target label")
+            if not object_id and len(candidates) == 1:
+                object_id = next(iter(candidates))
+            if not object_id:
+                status = "review"
+                choices = ", ".join(sorted(candidates)) or "no mapped identity"
+                target_gaps.append(f"{target} ({choices})")
         if re.search(
             r"\b(greatest|worst|best ever|all.time hero|legendary)\b",
             c["value"] + " " + s["passage"],
@@ -166,7 +188,7 @@ def record(db, job, spec, topic, proposal):
                 subject=c["subject"],
                 predicate=c["predicate"],
                 value=c["value"],
-                object=c.get("object"),
+                object=object_id,
                 topic=topic,
                 status=status,
                 source=s,
@@ -182,7 +204,7 @@ def record(db, job, spec, topic, proposal):
         raise ValueError("Expected nonempty namespace-qualified entity IDs and labels")
     gaps = [
         {"topic": topic, "reason": x}
-        for x in proposal.get("gaps", [])
+        for x in [*proposal.get("gaps", []), *target_gaps]
         if isinstance(x, str) and x.strip()
     ]
     if not claims and not gaps:

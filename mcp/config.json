@@ -1,0 +1,13 @@
+{
+  "defaultWiki": "en.wikipedia.org",
+  "allowWikiManagement": false,
+  "wikis": {
+    "en.wikipedia.org": {
+      "sitename": "Wikipedia",
+      "server": "https://en.wikipedia.org",
+      "articlepath": "/wiki",
+      "scriptpath": "/w",
+      "readOnly": true
+    }
+  }
+}
