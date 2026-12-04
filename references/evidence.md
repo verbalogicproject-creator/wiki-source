@@ -1,4 +1,4 @@
-# Bundle v1 and evidence rules
+# Bundle evidence rules
 
 schema_version is the format major. extractor_version is the producing skill release. Each job has one stable UUID, subject, optional destination, topics, entities, claims and gaps. IDs are Wikidata QIDs when known, otherwise stable namespaced IDs such as wp:en:123. Keep the original article title even after a redirect. Claims contain subject, predicate, value, optional object, topic, publication status, valid_at and source. Source includes pageid, language, revision, section, passage, permanent URL, observation timestamp and attribution. Preserve the checked timestamp separately from the period of validity. A changed article hash alone does not prove a player left a club.
 
@@ -13,3 +13,5 @@ First establish the relationship from the sentence and its subject. Then identif
 For a recording proposal, each declared entity can carry an input-only `aliases` array. For each target in the sentence, submit one claim with `target_label` copied from the pinned passage. A unique label or alias binds the exported object ID. Multiple or missing matches produce an individual review claim and named gap. An independently verified explicit object ID can disambiguate eligible candidates. All claims retain the same original passage when a sentence enumerates several targets. The exported bundle still uses schema 1.
 
 For example, given a destination entity named “FC Internazionale Milano” with verified alias “Inter”, record the rivalry stated by Milan’s article using target_label “Inter”. Inspect the published rival ID, revision and passage. On an isolated import, reverse publication and verify the original citation is still readable.
+
+For schema 2 primary captures, retain the publisher, title, URL, checked time, publication date when known, and a brief verbatim excerpt. Verify its UTF-8 SHA-256 on import. Preserve perspectives separately from match facts. A mention of a player in a fixture article needs explicit evidence of participation before recording a played_in relationship.

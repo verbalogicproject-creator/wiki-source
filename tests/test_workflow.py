@@ -127,6 +127,27 @@ class Jobs(unittest.TestCase):
         with self.assertRaises(ValueError):
             w.config(p.parent)
 
+    def test_mixed_bundle_keeps_exact_primary_and_wikipedia_evidence(self):
+        meta = dict(publisher="Club archive", title="Season review", url="https://example.org/review",
+                    checked="2026-12-04T12:00:00Z", published="2025-05-01")
+        self.file.write_text(json.dumps(meta))
+        doc = self.file.with_suffix(".txt")
+        doc.write_text("The captain lifted the cup.")
+        key = self.runjob("read-primary", metadata=str(self.file), document=str(doc))["primary"]
+        self.topic("stadium", [self.claim], [])
+        primary = dict(self.claim, primary=key, passage=doc.read_text(), value="The captain lifted the cup.")
+        with self.assertRaises(ValueError):
+            self.topic("heroes", [primary | {"passage": "invented"}], [])
+        self.topic("heroes", [primary], [])
+        self.runjob("finish")
+        self.runjob("export", output=str(self.file))
+        bundle = json.loads(self.file.read_text())
+        self.assertEqual(bundle["schema_version"], 2)
+        wiki, saved = (c["source"] for c in bundle["claims"])
+        self.assertEqual(wiki["type"], "wikipedia")
+        self.assertEqual(saved["sha256"], w.hashlib.sha256(doc.read_bytes()).hexdigest())
+        self.assertEqual(saved["published"], meta["published"])
+
     def test_cache_hits_existing_revision(self):
         with patch.object(w, "resolve", side_effect=AssertionError("network")):
             self.assertEqual(

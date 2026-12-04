@@ -53,3 +53,11 @@ Open a fresh session for search-page, get-page-history and get-revision. Use the
 If the server connection fails, check the configured loopback port and run status/resume in the original job store. Re-run finish once the Football-AI service is up. If a local team name maps to several pages, resolve its provider ID and exact Wikipedia identity; repeat start with explicit subject confirmation only after the user resolves the ambiguity. For an archived season, label the provider roster with its season and current Wikipedia evidence with its observation date. For an empty topic, write a gap and continue independent topics. An unavailable API key affects provider lookups; Wikipedia requires no key.
 
 The npm distribution of the MediaWiki server and its upstream MIT license are included under `mcp/vendor/`. The lockfile pins its transitive dependencies.
+
+## Independently inspected primary material
+
+Install the locked MCP dependencies with `npm ci --prefix mcp` in the skill checkout. Discovery identifies the page. On a cache miss, `read` acquires its numbered revision through the bundled read-only MediaWiki MCP. A failed or incomplete read can be retried.
+
+After opening a club archive, interview or supporters’ publication, save its visible text locally. Run `W read-primary JOB metadata.json article.txt`. Supply publisher, title, HTTPS url, ISO UTC retrieval time in `checked`, and publication date in `published` (YYYY-MM-DD or null). Record a claim with the returned `primary` ID and an exact short `passage` from that capture in place of title and block. Multiple captures of a changing page are independent. Attribute personal recollections in the claim value.
+
+A mixed export uses schema 2. Each source has type `wikipedia` or `primary`. The latter includes the SHA-256 of the UTF-8 saved excerpt. Locally assigned `history:` IDs can identify a fixture or tradition lacking an article. Existing schema 1 jobs still export their original bundles. A Wikipedia-only job with ordinary Wikipedia entity IDs still writes schema 1.

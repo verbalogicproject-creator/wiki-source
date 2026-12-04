@@ -1,6 +1,8 @@
 """Anonymous MediaWiki reader. Page titles identify candidates; revisions identify evidence."""
 
 import json
+import subprocess
+from pathlib import Path
 import re
 import time
 from datetime import datetime, timezone
@@ -10,7 +12,7 @@ from urllib.error import HTTPError
 from html.parser import HTMLParser
 from dataclasses import dataclass, field
 
-VERSION = "0.2.0"
+VERSION = "0.3.0"
 
 
 def now():
@@ -205,13 +207,12 @@ def passages(html):
 
 
 def pinned(page):
-    item = fetch(
-        page["language"],
-        action="parse",
-        oldid=page["revision"],
-        prop="text",
-        disableeditsection=1,
-    )["parse"]
-    if (item["pageid"], item["revid"]) != (page["pageid"], page["revision"]):
+    helper = Path(__file__).resolve().parents[1] / "mcp/read-revision.mjs"
+    result = subprocess.run(["node", str(helper), page["title"], str(page["revision"]), page["language"]],
+                            text=True, capture_output=True, timeout=90)
+    if result.returncode:
+        raise ValueError("MediaWiki MCP read failed. Check npm ci --prefix mcp and retry the job. " + result.stderr[-600:])
+    item = json.loads(result.stdout)
+    if (item["pageId"], item["revisionId"]) != (page["pageid"], page["revision"]):
         raise ValueError("Pinned revision mismatch")
-    return passages(item["text"])
+    return passages(item["html"])

@@ -2,6 +2,7 @@
   "name": "wiki-source-mediawiki-mcp",
   "version": "0.2.0",
   "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
     "@professional-wiki/mediawiki-mcp-server": "file:vendor/professional-wiki-mediawiki-mcp-server-0.24.0.tgz"
   },
   "private": true

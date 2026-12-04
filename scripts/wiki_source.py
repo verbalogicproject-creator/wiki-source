@@ -14,6 +14,7 @@ from urllib.parse import quote, urlsplit
 from urllib.request import build_opener, HTTPRedirectHandler, ProxyHandler, Request
 from urllib.error import HTTPError
 from uuid import uuid4
+from primary import primary_source
 from reader import VERSION, fetch, resolve, pinned
 
 SCHEMA = 1
@@ -80,6 +81,7 @@ def store(path):
     create table if not exists pages(language text, pageid integer, revision integer, data text,
         primary key(language,pageid,revision));
     create table if not exists reads(job text,title text,page text,primary key(job,title));
+    create table if not exists primary_reads(job text, id text, metadata text, document text, primary key(job,id));
     create table if not exists topics(job text,topic text,data text,primary key(job,topic));
     create table if not exists decisions(job text,idx integer,decision text,primary key(job,idx));
     """)
@@ -160,7 +162,14 @@ def record(db, job, spec, topic, proposal):
         status = c["status"]
         if status not in ("accepted", "review"):
             raise ValueError("Unknown publication status")
-        s = evidence(db, job, c["title"], c["block"], c["passage"])
+        if "primary" in c:
+            row = db.execute("select metadata,document from primary_reads where job=? and id=?",
+                             (job, c["primary"])).fetchone()
+            if not row:
+                raise ValueError("Save the primary document before recording its excerpt")
+            s = primary_source(json.loads(row[0]), c["passage"], row[1])
+        else:
+            s = evidence(db, job, c["title"], c["block"], c["passage"])
         target = c.get("target_label")
         object_id = c.get("object")
         if target is not None:
@@ -196,7 +205,7 @@ def record(db, job, spec, topic, proposal):
             )
         )
     if any(
-        not re.fullmatch(r"(?:Q[1-9]\d*|wp:[a-z][a-z0-9-]{0,19}:[1-9]\d*)", k)
+        not re.fullmatch(r"(?:Q[1-9]\d*|wp:[a-z][a-z0-9-]{0,19}:[1-9]\d*|history:[a-z0-9-]{1,64})", k)
         or not isinstance(v, str)
         or not v.strip()
         for k, v in entities.items()
@@ -234,8 +243,13 @@ def bundle(db, job, spec):
         entities.update((e["id"], e["label"]) for e in part["entities"])
         claims.extend(part["claims"])
         gaps.extend(part["gaps"])
+    mixed = any(c["source"].get("type") == "primary" for c in claims) or any(
+        k.startswith("history:") for k in entities)
+    if mixed:
+        for claim in claims:
+            claim["source"].setdefault("type", "wikipedia")
     return dict(
-        schema_version=SCHEMA,
+        schema_version=2 if mixed else 1,
         job_id=job,
         subject=spec["subject"],
         destination=spec.get("destination"),
@@ -375,8 +389,18 @@ def run(db, a):
                 r[0] for r in db.execute("select title from reads where job=?", (job,))
             ],
         )
-    if a.cmd in ("read", "record") and state != "collecting":
+    if a.cmd in ("read", "read-primary", "record") and state != "collecting":
         raise ValueError("Finished job is immutable; start a refresh job")
+    if a.cmd == "read-primary":
+        metadata = payload(a.metadata)
+        document = Path(a.document).read_text(encoding="utf-8")
+        if not document.strip() or len(document) > 5_000_000:
+            raise ValueError("Provide a nonempty text capture up to 5 MB")
+        primary_source(metadata, document.strip()[:1], document)
+        capture = hashlib.sha256(json.dumps([metadata, document], sort_keys=True).encode()).hexdigest()
+        db.execute("insert or ignore into primary_reads values(?,?,?,?)",
+                   (job, capture, json.dumps(metadata), document))
+        return dict(primary=capture, publisher=metadata["publisher"], url=metadata["url"])
     if a.cmd == "read":
         if not 1 <= a.count <= 100 or a.offset < 0:
             raise ValueError("Use count 1–100 and a nonnegative offset")
@@ -499,6 +523,7 @@ def main():
         "resume",
         "read",
         "record",
+        "read-primary",
         "finish",
         "export",
         "diff",
@@ -519,6 +544,9 @@ def main():
             s.add_argument("--find", default="")
             s.add_argument("--offset", type=int, default=0)
             s.add_argument("--count", type=int, default=12)
+        if name == "read-primary":
+            s.add_argument("metadata")
+            s.add_argument("document")
         if name == "record":
             s.add_argument("topic")
             s.add_argument("proposal")

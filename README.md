@@ -1,6 +1,6 @@
-# wiki-source 0.2.0
+# wiki-source 0.3.0
 
-A Codex skill that turns natural-language research requests into portable, revision-pinned evidence. Python 3.10+; Football-AI is optional. Use the local MediaWiki API reader directly or an available ProfessionalWiki MediaWiki MCP connection for discovery. The reader makes anonymous requests to the selected Wikipedia edition. Online acquisition needs internet access; cached reads, export and status work offline.
+A Codex skill that turns natural-language research requests into portable, revision-pinned evidence. Python 3.10+; Football-AI is optional. Use the local MediaWiki API reader directly or an available ProfessionalWiki MediaWiki MCP connection for discovery. Install the pinned Node dependencies with `npm ci --prefix mcp` for revision reads through the bundled anonymous MediaWiki MCP. Schema 2 adds primary-source excerpts alongside Wikipedia. Online acquisition needs internet access; cached reads, export and status work offline.
 
 ## Install, update, rollback
 
