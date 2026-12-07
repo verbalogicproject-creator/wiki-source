@@ -2,3 +2,5 @@ __pycache__/
 .wiki-source/
 *.pyc
 node_modules/
+build/
+*.egg-info/

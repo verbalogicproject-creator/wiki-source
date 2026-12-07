@@ -1,0 +1,891 @@
+{
+  "format": 1,
+  "id": "codex-extensions",
+  "title": "Codex extensions",
+  "primitives": [
+    "passage"
+  ],
+  "freshness": {
+    "label": "Reviewed source snapshot",
+    "valid_until": null
+  },
+  "sources": [
+    {
+      "id": "skill-create",
+      "title": "OpenAI · Build skills",
+      "origin": "https://learn.chatgpt.com/docs/build-skills#create-a-skill",
+      "text": "You can also create a skill manually by creating a folder with a `SKILL.md` file:",
+      "section": "Create a skill",
+      "source_capture": {
+        "canonical": "https://learn.chatgpt.com/docs/build-skills",
+        "retrieved_from": "https://learn.chatgpt.com/docs/build-skills.md",
+        "revision": "95b5ef4d0581d9eeeee342ef4718e77ed7574fe9c61ae28e1c2bffa4c6bdb411",
+        "sha256": "95b5ef4d0581d9eeeee342ef4718e77ed7574fe9c61ae28e1c2bffa4c6bdb411",
+        "checked": "2026-12-06T11:12:49+00:00",
+        "provider": "openai"
+      },
+      "selection": "reviewed"
+    },
+    {
+      "id": "skill-distribute",
+      "title": "OpenAI · Build skills",
+      "origin": "https://learn.chatgpt.com/docs/build-skills#distribute-skills-with-plugins",
+      "text": "ship a skill alongside a connector, package them as a [plugin]",
+      "section": "Distribute skills with plugins",
+      "source_capture": {
+        "canonical": "https://learn.chatgpt.com/docs/build-skills",
+        "retrieved_from": "https://learn.chatgpt.com/docs/build-skills.md",
+        "revision": "95b5ef4d0581d9eeeee342ef4718e77ed7574fe9c61ae28e1c2bffa4c6bdb411",
+        "sha256": "95b5ef4d0581d9eeeee342ef4718e77ed7574fe9c61ae28e1c2bffa4c6bdb411",
+        "checked": "2026-12-06T11:12:49+00:00",
+        "provider": "openai"
+      },
+      "selection": "reviewed"
+    },
+    {
+      "id": "skill-metadata",
+      "title": "OpenAI · Build skills",
+      "origin": "https://learn.chatgpt.com/docs/build-skills#optional-metadata",
+      "text": "When `false`, Codex won't implicitly invoke the skill based on user prompt; explicit `$skill` invocation still works.",
+      "section": "Optional metadata",
+      "source_capture": {
+        "canonical": "https://learn.chatgpt.com/docs/build-skills",
+        "retrieved_from": "https://learn.chatgpt.com/docs/build-skills.md",
+        "revision": "95b5ef4d0581d9eeeee342ef4718e77ed7574fe9c61ae28e1c2bffa4c6bdb411",
+        "sha256": "95b5ef4d0581d9eeeee342ef4718e77ed7574fe9c61ae28e1c2bffa4c6bdb411",
+        "checked": "2026-12-06T11:12:49+00:00",
+        "provider": "openai"
+      },
+      "selection": "reviewed"
+    },
+    {
+      "id": "skill-policy-value",
+      "title": "OpenAI · Build skills",
+      "origin": "https://learn.chatgpt.com/docs/build-skills#optional-metadata",
+      "text": "policy: allow_implicit_invocation: false",
+      "section": "Optional metadata",
+      "source_capture": {
+        "canonical": "https://learn.chatgpt.com/docs/build-skills",
+        "retrieved_from": "https://learn.chatgpt.com/docs/build-skills.md",
+        "revision": "95b5ef4d0581d9eeeee342ef4718e77ed7574fe9c61ae28e1c2bffa4c6bdb411",
+        "sha256": "95b5ef4d0581d9eeeee342ef4718e77ed7574fe9c61ae28e1c2bffa4c6bdb411",
+        "checked": "2026-12-06T11:12:49+00:00",
+        "provider": "openai"
+      },
+      "selection": "reviewed"
+    },
+    {
+      "id": "skill-policy-file",
+      "title": "OpenAI · Build skills",
+      "origin": "https://learn.chatgpt.com/docs/build-skills#optional-metadata",
+      "text": "Add `agents/openai.yaml` to configure UI metadata in the [ChatGPT desktop app](https://learn.chatgpt.com/docs/app), to set invocation policy",
+      "section": "Optional metadata",
+      "source_capture": {
+        "canonical": "https://learn.chatgpt.com/docs/build-skills",
+        "retrieved_from": "https://learn.chatgpt.com/docs/build-skills.md",
+        "revision": "95b5ef4d0581d9eeeee342ef4718e77ed7574fe9c61ae28e1c2bffa4c6bdb411",
+        "sha256": "95b5ef4d0581d9eeeee342ef4718e77ed7574fe9c61ae28e1c2bffa4c6bdb411",
+        "checked": "2026-12-06T11:12:49+00:00",
+        "provider": "openai"
+      },
+      "selection": "reviewed"
+    },
+    {
+      "id": "skill-invoke",
+      "title": "OpenAI · Build skills",
+      "origin": "https://learn.chatgpt.com/docs/build-skills#how-chatgpt-and-codex-use-skills",
+      "text": "ChatGPT, type `@` to select a skill. In Codex CLI or the IDE extension, run `/skills` or type `$` to mention a skill.",
+      "section": "How ChatGPT and Codex use skills",
+      "source_capture": {
+        "canonical": "https://learn.chatgpt.com/docs/build-skills",
+        "retrieved_from": "https://learn.chatgpt.com/docs/build-skills.md",
+        "revision": "95b5ef4d0581d9eeeee342ef4718e77ed7574fe9c61ae28e1c2bffa4c6bdb411",
+        "sha256": "95b5ef4d0581d9eeeee342ef4718e77ed7574fe9c61ae28e1c2bffa4c6bdb411",
+        "checked": "2026-12-06T11:12:49+00:00",
+        "provider": "openai"
+      },
+      "selection": "reviewed"
+    },
+    {
+      "id": "hook-location",
+      "title": "OpenAI · Hooks",
+      "origin": "https://learn.chatgpt.com/docs/hooks#where-codex-looks-for-hooks",
+      "text": "| Trusted project | `.codex/hooks.json`",
+      "section": "Where Codex looks for hooks",
+      "source_capture": {
+        "canonical": "https://learn.chatgpt.com/docs/hooks",
+        "retrieved_from": "https://learn.chatgpt.com/docs/hooks.md",
+        "revision": "37cdbfc3b9d19925f88af3e680399fd61bd3d15979961302160f97698cc5a841",
+        "sha256": "37cdbfc3b9d19925f88af3e680399fd61bd3d15979961302160f97698cc5a841",
+        "checked": "2026-12-06T11:12:50+00:00",
+        "provider": "openai"
+      },
+      "selection": "reviewed"
+    },
+    {
+      "id": "hook-trust",
+      "title": "OpenAI · Hooks",
+      "origin": "https://learn.chatgpt.com/docs/hooks#review-and-trust-hooks",
+      "text": "Use `/hooks` in the CLI to inspect hook sources, review new or changed hooks, trust hooks, or disable individual non-managed hooks.",
+      "section": "Review and trust hooks",
+      "source_capture": {
+        "canonical": "https://learn.chatgpt.com/docs/hooks",
+        "retrieved_from": "https://learn.chatgpt.com/docs/hooks.md",
+        "revision": "37cdbfc3b9d19925f88af3e680399fd61bd3d15979961302160f97698cc5a841",
+        "sha256": "37cdbfc3b9d19925f88af3e680399fd61bd3d15979961302160f97698cc5a841",
+        "checked": "2026-12-06T11:12:50+00:00",
+        "provider": "openai"
+      },
+      "selection": "reviewed"
+    },
+    {
+      "id": "hook-validation",
+      "title": "OpenAI · Hooks",
+      "origin": "https://learn.chatgpt.com/docs/hooks",
+      "text": "Run a custom validation check when a chat turn stops, enforcing standards",
+      "section": "Hooks",
+      "source_capture": {
+        "canonical": "https://learn.chatgpt.com/docs/hooks",
+        "retrieved_from": "https://learn.chatgpt.com/docs/hooks.md",
+        "revision": "37cdbfc3b9d19925f88af3e680399fd61bd3d15979961302160f97698cc5a841",
+        "sha256": "37cdbfc3b9d19925f88af3e680399fd61bd3d15979961302160f97698cc5a841",
+        "checked": "2026-12-06T11:12:50+00:00",
+        "provider": "openai"
+      },
+      "selection": "reviewed"
+    },
+    {
+      "id": "plugin-create",
+      "title": "OpenAI · Package your plugin",
+      "origin": "https://developers.openai.com/plugins/build/plugins#create-a-plugin-manually",
+      "text": "Create a plugin folder with a portable manifest at `plugin.json`.",
+      "section": "Create a plugin manually",
+      "source_capture": {
+        "canonical": "https://developers.openai.com/plugins/build/plugins",
+        "retrieved_from": "https://developers.openai.com/plugins/build/plugins.md",
+        "revision": "0edfa80603a1d88af838ab69fd65b1e4b029e5099336f49fff7fe82fc63e3707",
+        "sha256": "0edfa80603a1d88af838ab69fd65b1e4b029e5099336f49fff7fe82fc63e3707",
+        "checked": "2026-12-06T11:12:50+00:00",
+        "provider": "openai"
+      },
+      "selection": "reviewed"
+    },
+    {
+      "id": "plugin-hook",
+      "title": "OpenAI · Package your plugin",
+      "origin": "https://developers.openai.com/plugins/build/plugins#bundled-mcp-servers-and-lifecycle-hooks",
+      "text": "Lifecycle hooks are supported for plugins installed manually in Codex desktop.",
+      "section": "Bundled MCP servers and lifecycle hooks",
+      "source_capture": {
+        "canonical": "https://developers.openai.com/plugins/build/plugins",
+        "retrieved_from": "https://developers.openai.com/plugins/build/plugins.md",
+        "revision": "0edfa80603a1d88af838ab69fd65b1e4b029e5099336f49fff7fe82fc63e3707",
+        "sha256": "0edfa80603a1d88af838ab69fd65b1e4b029e5099336f49fff7fe82fc63e3707",
+        "checked": "2026-12-06T11:12:50+00:00",
+        "provider": "openai"
+      },
+      "selection": "reviewed"
+    },
+    {
+      "id": "plugin-surfaces",
+      "title": "OpenAI · Plugins",
+      "origin": "https://learn.chatgpt.com/docs/plugins#use-plugins-from-a-supported-surface",
+      "text": "Plugins aren't available in the IDE extension. To browse and install plugins for Codex, use the ChatGPT desktop app or Codex CLI.",
+      "section": "Use plugins from a supported surface",
+      "source_capture": {
+        "canonical": "https://learn.chatgpt.com/docs/plugins",
+        "retrieved_from": "https://learn.chatgpt.com/docs/plugins.md",
+        "revision": "56b24c7534751ea9639f456836472d45849f480af54125256e1d2ebde7dcc64e",
+        "sha256": "56b24c7534751ea9639f456836472d45849f480af54125256e1d2ebde7dcc64e",
+        "checked": "2026-12-06T11:12:50+00:00",
+        "provider": "openai"
+      },
+      "selection": "reviewed"
+    },
+    {
+      "id": "connector-setup",
+      "title": "OpenAI · Plugins",
+      "origin": "https://learn.chatgpt.com/docs/plugins#install-and-use-a-plugin",
+      "text": "If the plugin needs an MCP server connection, connect it when prompted.",
+      "section": "Install and use a plugin",
+      "source_capture": {
+        "canonical": "https://learn.chatgpt.com/docs/plugins",
+        "retrieved_from": "https://learn.chatgpt.com/docs/plugins.md",
+        "revision": "56b24c7534751ea9639f456836472d45849f480af54125256e1d2ebde7dcc64e",
+        "sha256": "56b24c7534751ea9639f456836472d45849f480af54125256e1d2ebde7dcc64e",
+        "checked": "2026-12-06T11:12:50+00:00",
+        "provider": "openai"
+      },
+      "selection": "reviewed"
+    },
+    {
+      "id": "mcp-surfaces",
+      "title": "OpenAI · Model Context Protocol",
+      "origin": "https://learn.chatgpt.com/docs/extend/mcp#connect-an-existing-mcp-server",
+      "text": "The ChatGPT desktop app, Codex CLI, and IDE extension support MCP servers and share MCP configuration for the same Codex host.",
+      "section": "Connect an existing MCP server",
+      "source_capture": {
+        "canonical": "https://learn.chatgpt.com/docs/extend/mcp",
+        "retrieved_from": "https://learn.chatgpt.com/docs/extend/mcp.md",
+        "revision": "6dc94692c76541d27e25c874cfe33b7bd9370c950880bbb0ec6b507de725f24c",
+        "sha256": "6dc94692c76541d27e25c874cfe33b7bd9370c950880bbb0ec6b507de725f24c",
+        "checked": "2026-12-06T11:12:51+00:00",
+        "provider": "openai"
+      },
+      "selection": "reviewed"
+    },
+    {
+      "id": "mcp-project",
+      "title": "OpenAI · Model Context Protocol",
+      "origin": "https://learn.chatgpt.com/docs/extend/mcp#connect-codex-to-an-mcp-server",
+      "text": "you can also scope MCP servers to a project with `.codex/config.toml` (trusted projects only).",
+      "section": "Connect Codex to an MCP server",
+      "source_capture": {
+        "canonical": "https://learn.chatgpt.com/docs/extend/mcp",
+        "retrieved_from": "https://learn.chatgpt.com/docs/extend/mcp.md",
+        "revision": "6dc94692c76541d27e25c874cfe33b7bd9370c950880bbb0ec6b507de725f24c",
+        "sha256": "6dc94692c76541d27e25c874cfe33b7bd9370c950880bbb0ec6b507de725f24c",
+        "checked": "2026-12-06T11:12:51+00:00",
+        "provider": "openai"
+      },
+      "selection": "reviewed"
+    },
+    {
+      "id": "mcp-cli",
+      "title": "OpenAI · Model Context Protocol",
+      "origin": "https://learn.chatgpt.com/docs/extend/mcp#add-an-mcp-server",
+      "text": "codex mcp add context7 -- npx -y @upstash/context7-mcp",
+      "section": "Add an MCP server",
+      "source_capture": {
+        "canonical": "https://learn.chatgpt.com/docs/extend/mcp",
+        "retrieved_from": "https://learn.chatgpt.com/docs/extend/mcp.md",
+        "revision": "6dc94692c76541d27e25c874cfe33b7bd9370c950880bbb0ec6b507de725f24c",
+        "sha256": "6dc94692c76541d27e25c874cfe33b7bd9370c950880bbb0ec6b507de725f24c",
+        "checked": "2026-12-06T11:12:51+00:00",
+        "provider": "openai"
+      },
+      "selection": "reviewed"
+    },
+    {
+      "id": "github-skill-example",
+      "title": "OpenAI · Jupyter Notebook Skill",
+      "origin": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/jupyter-notebook/SKILL.md#jupyter-notebook-skill",
+      "text": "Prefer the bundled templates and the helper script for consistent structure and fewer JSON mistakes.",
+      "section": "Jupyter Notebook Skill",
+      "source_capture": {
+        "canonical": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/jupyter-notebook/SKILL.md",
+        "retrieved_from": "https://raw.githubusercontent.com/openai/skills/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/jupyter-notebook/SKILL.md",
+        "revision": "49f948faa9258a0c61caceaf225e179651397431",
+        "sha256": "62f102e8554b25716dccef0ffab4572d4e3eaf05ccc76562d33a065bc9c521fb",
+        "checked": "2026-12-06T11:16:58+00:00",
+        "provider": "github"
+      },
+      "selection": "reviewed"
+    }
+  ],
+  "records": [
+    {
+      "id": "skill-create",
+      "source": "skill-create",
+      "kind": "passage",
+      "name": "Create a skill",
+      "aliases": [],
+      "dimensions": [],
+      "passage": "You can also create a skill manually by creating a folder with a `SKILL.md` file:"
+    },
+    {
+      "id": "skill-distribute",
+      "source": "skill-distribute",
+      "kind": "passage",
+      "name": "Distribute skills with plugins",
+      "aliases": [],
+      "dimensions": [],
+      "passage": "ship a skill alongside a connector, package them as a [plugin]"
+    },
+    {
+      "id": "skill-metadata",
+      "source": "skill-metadata",
+      "kind": "passage",
+      "name": "Skill metadata options",
+      "aliases": [],
+      "dimensions": [],
+      "passage": "When `false`, Codex won't implicitly invoke the skill based on user prompt; explicit `$skill` invocation still works."
+    },
+    {
+      "id": "skill-policy-value",
+      "source": "skill-policy-value",
+      "kind": "passage",
+      "name": "YAML invocation policy setting",
+      "aliases": [],
+      "dimensions": [],
+      "passage": "policy: allow_implicit_invocation: false"
+    },
+    {
+      "id": "skill-policy-file",
+      "source": "skill-policy-file",
+      "kind": "passage",
+      "name": "Skill invocation policy file",
+      "aliases": [],
+      "dimensions": [],
+      "passage": "Add `agents/openai.yaml` to configure UI metadata in the [ChatGPT desktop app](https://learn.chatgpt.com/docs/app), to set invocation policy"
+    },
+    {
+      "id": "skill-invoke",
+      "source": "skill-invoke",
+      "kind": "passage",
+      "name": "Explicit skill invocation",
+      "aliases": [],
+      "dimensions": [],
+      "passage": "ChatGPT, type `@` to select a skill. In Codex CLI or the IDE extension, run `/skills` or type `$` to mention a skill."
+    },
+    {
+      "id": "hook-location",
+      "source": "hook-location",
+      "kind": "passage",
+      "name": "Local hook configuration",
+      "aliases": [],
+      "dimensions": [],
+      "passage": "| Trusted project | `.codex/hooks.json`"
+    },
+    {
+      "id": "hook-trust",
+      "source": "hook-trust",
+      "kind": "passage",
+      "name": "Review and trust hooks",
+      "aliases": [],
+      "dimensions": [],
+      "passage": "Use `/hooks` in the CLI to inspect hook sources, review new or changed hooks, trust hooks, or disable individual non-managed hooks."
+    },
+    {
+      "id": "hook-validation",
+      "source": "hook-validation",
+      "kind": "passage",
+      "name": "Hook validation example",
+      "aliases": [],
+      "dimensions": [],
+      "passage": "Run a custom validation check when a chat turn stops, enforcing standards"
+    },
+    {
+      "id": "plugin-create",
+      "source": "plugin-create",
+      "kind": "passage",
+      "name": "Create a plugin manually",
+      "aliases": [],
+      "dimensions": [],
+      "passage": "Create a plugin folder with a portable manifest at `plugin.json`."
+    },
+    {
+      "id": "plugin-hook",
+      "source": "plugin-hook",
+      "kind": "passage",
+      "name": "Desktop plugin lifecycle hooks",
+      "aliases": [],
+      "dimensions": [],
+      "passage": "Lifecycle hooks are supported for plugins installed manually in Codex desktop."
+    },
+    {
+      "id": "plugin-surfaces",
+      "source": "plugin-surfaces",
+      "kind": "passage",
+      "name": "Supported Codex plugin surfaces",
+      "aliases": [],
+      "dimensions": [],
+      "passage": "Plugins aren't available in the IDE extension. To browse and install plugins for Codex, use the ChatGPT desktop app or Codex CLI."
+    },
+    {
+      "id": "connector-setup",
+      "source": "connector-setup",
+      "kind": "passage",
+      "name": "Plugin connection setup",
+      "aliases": [],
+      "dimensions": [],
+      "passage": "If the plugin needs an MCP server connection, connect it when prompted."
+    },
+    {
+      "id": "mcp-surfaces",
+      "source": "mcp-surfaces",
+      "kind": "passage",
+      "name": "Direct MCP product surfaces",
+      "aliases": [],
+      "dimensions": [],
+      "passage": "The ChatGPT desktop app, Codex CLI, and IDE extension support MCP servers and share MCP configuration for the same Codex host."
+    },
+    {
+      "id": "mcp-project",
+      "source": "mcp-project",
+      "kind": "passage",
+      "name": "Configure project MCP servers",
+      "aliases": [],
+      "dimensions": [],
+      "passage": "you can also scope MCP servers to a project with `.codex/config.toml` (trusted projects only)."
+    },
+    {
+      "id": "mcp-cli",
+      "source": "mcp-cli",
+      "kind": "passage",
+      "name": "Add an MCP server",
+      "aliases": [],
+      "dimensions": [],
+      "passage": "codex mcp add context7 -- npx -y @upstash/context7-mcp"
+    },
+    {
+      "id": "github-skill-example",
+      "source": "github-skill-example",
+      "kind": "passage",
+      "name": "Notebook skill example",
+      "aliases": [],
+      "dimensions": [],
+      "passage": "Prefer the bundled templates and the helper script for consistent structure and fewer JSON mistakes."
+    }
+  ],
+  "relations": [],
+  "edges": [],
+  "examples": [
+    {
+      "question": "Create a skill",
+      "status": "answered",
+      "expected": [
+        "skill-create"
+      ]
+    },
+    {
+      "question": "Distribute skills with plugins",
+      "status": "answered",
+      "expected": [
+        "skill-distribute"
+      ]
+    },
+    {
+      "question": "Skill metadata options",
+      "status": "answered",
+      "expected": [
+        "skill-metadata"
+      ]
+    },
+    {
+      "question": "YAML invocation policy setting",
+      "status": "answered",
+      "expected": [
+        "skill-policy-value"
+      ]
+    },
+    {
+      "question": "Skill invocation policy file",
+      "status": "answered",
+      "expected": [
+        "skill-policy-file"
+      ]
+    },
+    {
+      "question": "Explicit skill invocation",
+      "status": "answered",
+      "expected": [
+        "skill-invoke"
+      ]
+    },
+    {
+      "question": "Local hook configuration",
+      "status": "answered",
+      "expected": [
+        "hook-location"
+      ]
+    },
+    {
+      "question": "Review and trust hooks",
+      "status": "answered",
+      "expected": [
+        "hook-trust"
+      ]
+    },
+    {
+      "question": "Hook validation example",
+      "status": "answered",
+      "expected": [
+        "hook-validation"
+      ]
+    },
+    {
+      "question": "Create a plugin manually",
+      "status": "answered",
+      "expected": [
+        "plugin-create"
+      ]
+    },
+    {
+      "question": "Desktop plugin lifecycle hooks",
+      "status": "answered",
+      "expected": [
+        "plugin-hook"
+      ]
+    },
+    {
+      "question": "Supported Codex plugin surfaces",
+      "status": "answered",
+      "expected": [
+        "plugin-surfaces"
+      ]
+    },
+    {
+      "question": "Plugin connection setup",
+      "status": "answered",
+      "expected": [
+        "connector-setup"
+      ]
+    },
+    {
+      "question": "Direct MCP product surfaces",
+      "status": "answered",
+      "expected": [
+        "mcp-surfaces"
+      ]
+    },
+    {
+      "question": "Configure project MCP servers",
+      "status": "answered",
+      "expected": [
+        "mcp-project"
+      ]
+    },
+    {
+      "question": "Add an MCP server",
+      "status": "answered",
+      "expected": [
+        "mcp-cli"
+      ]
+    },
+    {
+      "question": "Notebook skill example",
+      "status": "answered",
+      "expected": [
+        "github-skill-example"
+      ]
+    }
+  ],
+  "expedition": {
+    "format": 1,
+    "domain": "Create and customize skills, hooks, plugins, connectors and MCP, with examples and product-surface support.",
+    "snapshots": {
+      "https://learn.chatgpt.com/docs/build-skills.md": {
+        "canonical": "https://learn.chatgpt.com/docs/build-skills",
+        "retrieved_from": "https://learn.chatgpt.com/docs/build-skills.md",
+        "revision": "95b5ef4d0581d9eeeee342ef4718e77ed7574fe9c61ae28e1c2bffa4c6bdb411",
+        "sha256": "95b5ef4d0581d9eeeee342ef4718e77ed7574fe9c61ae28e1c2bffa4c6bdb411",
+        "checked": "2026-12-06T11:12:49+00:00",
+        "provider": "openai"
+      },
+      "https://learn.chatgpt.com/docs/hooks.md": {
+        "canonical": "https://learn.chatgpt.com/docs/hooks",
+        "retrieved_from": "https://learn.chatgpt.com/docs/hooks.md",
+        "revision": "37cdbfc3b9d19925f88af3e680399fd61bd3d15979961302160f97698cc5a841",
+        "sha256": "37cdbfc3b9d19925f88af3e680399fd61bd3d15979961302160f97698cc5a841",
+        "checked": "2026-12-06T11:12:50+00:00",
+        "provider": "openai"
+      },
+      "https://developers.openai.com/plugins/build/plugins.md": {
+        "canonical": "https://developers.openai.com/plugins/build/plugins",
+        "retrieved_from": "https://developers.openai.com/plugins/build/plugins.md",
+        "revision": "0edfa80603a1d88af838ab69fd65b1e4b029e5099336f49fff7fe82fc63e3707",
+        "sha256": "0edfa80603a1d88af838ab69fd65b1e4b029e5099336f49fff7fe82fc63e3707",
+        "checked": "2026-12-06T11:12:50+00:00",
+        "provider": "openai"
+      },
+      "https://learn.chatgpt.com/docs/plugins.md": {
+        "canonical": "https://learn.chatgpt.com/docs/plugins",
+        "retrieved_from": "https://learn.chatgpt.com/docs/plugins.md",
+        "revision": "56b24c7534751ea9639f456836472d45849f480af54125256e1d2ebde7dcc64e",
+        "sha256": "56b24c7534751ea9639f456836472d45849f480af54125256e1d2ebde7dcc64e",
+        "checked": "2026-12-06T11:12:50+00:00",
+        "provider": "openai"
+      },
+      "https://learn.chatgpt.com/docs/extend/mcp.md": {
+        "canonical": "https://learn.chatgpt.com/docs/extend/mcp",
+        "retrieved_from": "https://learn.chatgpt.com/docs/extend/mcp.md",
+        "revision": "6dc94692c76541d27e25c874cfe33b7bd9370c950880bbb0ec6b507de725f24c",
+        "sha256": "6dc94692c76541d27e25c874cfe33b7bd9370c950880bbb0ec6b507de725f24c",
+        "checked": "2026-12-06T11:12:51+00:00",
+        "provider": "openai"
+      },
+      "https://raw.githubusercontent.com/openai/skills/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/jupyter-notebook/SKILL.md": {
+        "canonical": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/jupyter-notebook/SKILL.md",
+        "retrieved_from": "https://raw.githubusercontent.com/openai/skills/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/jupyter-notebook/SKILL.md",
+        "revision": "49f948faa9258a0c61caceaf225e179651397431",
+        "sha256": "62f102e8554b25716dccef0ffab4572d4e3eaf05ccc76562d33a065bc9c521fb",
+        "checked": "2026-12-06T11:16:58+00:00",
+        "provider": "github"
+      }
+    },
+    "claims": [
+      {
+        "id": "bundle-skill-connector",
+        "match": [
+          [
+            "skill",
+            "skills",
+            "reusable workflow"
+          ],
+          [
+            "connector",
+            "connectors",
+            "mcp"
+          ],
+          [
+            "ship",
+            "bundle",
+            "package",
+            "publish",
+            "distribute",
+            "install",
+            "share"
+          ]
+        ],
+        "answer": "Package the reusable skill and its connector together as a plugin. In Codex, browse and install it in the ChatGPT desktop app or Codex CLI. The IDE extension supports direct MCP configuration and local skills, while plugin installation uses the desktop app or CLI.",
+        "surfaces": [
+          "ChatGPT desktop app",
+          "Codex CLI"
+        ],
+        "evidence": [
+          "skill-distribute",
+          "plugin-surfaces",
+          "mcp-surfaces",
+          "skill-invoke"
+        ]
+      },
+      {
+        "id": "create-skill",
+        "match": [
+          [
+            "skill",
+            "skills"
+          ],
+          [
+            "create",
+            "author",
+            "build",
+            "sketch",
+            "write"
+          ]
+        ],
+        "answer": "Create a folder with a SKILL.md file. Try invoking the skill explicitly with its $ mention in Codex CLI or the IDE extension.",
+        "surfaces": [
+          "Codex CLI",
+          "Codex IDE extension"
+        ],
+        "evidence": [
+          "skill-create",
+          "skill-invoke"
+        ]
+      },
+      {
+        "id": "customize-skill",
+        "match": [
+          [
+            "skill",
+            "skills"
+          ],
+          [
+            "implicit invocation",
+            "automatically invoke",
+            "invoke automatically",
+            "automatic skill activation",
+            "automatic activation",
+            "auto activation",
+            "automatically activate",
+            "automatic skill selection",
+            "automatic selection",
+            "manual invocation",
+            "manual only",
+            "customize",
+            "metadata",
+            "allow implicit invocation"
+          ]
+        ],
+        "exclude": [
+          "all skills",
+          "tenant",
+          "workspace wide",
+          "organization wide"
+        ],
+        "answer": "Set policy.allow_implicit_invocation to false in the skill's agents/openai.yaml. In Codex CLI, you can still type $ followed by the skill name to invoke it explicitly.",
+        "surfaces": [
+          "Codex CLI",
+          "Codex IDE extension"
+        ],
+        "evidence": [
+          "skill-metadata",
+          "skill-policy-value",
+          "skill-policy-file",
+          "skill-invoke"
+        ]
+      },
+      {
+        "id": "create-hook",
+        "match": [
+          [
+            "hooks",
+            "hook"
+          ],
+          [
+            "create",
+            "configure",
+            "trust",
+            "where",
+            "validate",
+            "validation",
+            "set up"
+          ]
+        ],
+        "answer": "A trusted project can configure Codex lifecycle hooks in .codex/hooks.json. For example, add a check when the turn stops. Use /hooks in Codex CLI to review and trust the hook.",
+        "surfaces": [
+          "Codex CLI"
+        ],
+        "evidence": [
+          "hook-location",
+          "hook-trust",
+          "hook-validation"
+        ]
+      },
+      {
+        "id": "plugin-hook",
+        "match": [
+          [
+            "plugin",
+            "plugins"
+          ],
+          [
+            "hook",
+            "hooks"
+          ],
+          [
+            "bundle",
+            "bundle a",
+            "use",
+            "install",
+            "surface",
+            "supported",
+            "include"
+          ]
+        ],
+        "answer": "The packaging guide documents lifecycle hooks for plugins installed manually in Codex desktop.",
+        "surfaces": [
+          "ChatGPT desktop app"
+        ],
+        "evidence": [
+          "plugin-hook"
+        ]
+      },
+      {
+        "id": "create-plugin",
+        "match": [
+          [
+            "plugin",
+            "plugins"
+          ],
+          [
+            "create",
+            "build",
+            "package",
+            "install",
+            "surface",
+            "supported",
+            "where",
+            "example"
+          ]
+        ],
+        "answer": "For a portable plugin, start with a plugin.json manifest in the plugin folder. Use Codex CLI or the ChatGPT desktop app to browse and install Codex plugins.",
+        "surfaces": [
+          "ChatGPT desktop app",
+          "Codex CLI"
+        ],
+        "evidence": [
+          "plugin-create",
+          "plugin-surfaces"
+        ]
+      },
+      {
+        "id": "connect-app",
+        "match": [
+          [
+            "connector",
+            "connectors",
+            "connected app",
+            "connected apps"
+          ],
+          [
+            "connect",
+            "install",
+            "authenticate",
+            "setup",
+            "set up",
+            "where",
+            "surface"
+          ]
+        ],
+        "answer": "Install the plugin on a supported Codex surface and connect its MCP service when prompted. Codex plugin installation is available in the ChatGPT desktop app and Codex CLI.",
+        "surfaces": [
+          "ChatGPT desktop app",
+          "Codex CLI"
+        ],
+        "evidence": [
+          "connector-setup",
+          "plugin-surfaces"
+        ]
+      },
+      {
+        "id": "configure-mcp",
+        "match": [
+          [
+            "mcp"
+          ],
+          [
+            "connect",
+            "configure",
+            "add",
+            "example",
+            "set up",
+            "surface",
+            "supported",
+            "where",
+            "support"
+          ]
+        ],
+        "answer": "Configure a server directly in the ChatGPT desktop app, Codex CLI or Codex IDE extension. For a trusted project, put the settings in .codex/config.toml. For example, Codex CLI documents adding the Context7 server with codex mcp add.",
+        "surfaces": [
+          "ChatGPT desktop app",
+          "Codex CLI",
+          "Codex IDE extension"
+        ],
+        "evidence": [
+          "mcp-surfaces",
+          "mcp-project",
+          "mcp-cli"
+        ]
+      },
+      {
+        "id": "example-skill",
+        "match": [
+          [
+            "skill",
+            "skills"
+          ],
+          [
+            "example",
+            "examples",
+            "sample"
+          ],
+          [
+            "notebook",
+            "jupyter",
+            "scripts",
+            "script",
+            "templates"
+          ]
+        ],
+        "answer": "The commit-pinned OpenAI Jupyter Notebook Skill shows a reusable workflow that uses bundled notebook templates and a helper script.",
+        "evidence": [
+          "github-skill-example"
+        ]
+      }
+    ],
+    "gaps": []
+  }
+}

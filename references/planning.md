@@ -1,0 +1,22 @@
+# Plan a KG_RAG project with wiki-source
+
+Use this workflow directly in Codex. Choose the branch based on whether the target already serves answers. Keep the plan in plain language and keep revision IDs attached to all observed behavior.
+
+## New project
+
+1. Record who needs the answers, the initial domain and entities, the questions the first release must answer, and the questions that should yield a gap. Choose the application's existing pack format or NLKE format 1 for a fresh NLKE consumer. Decide which questions need a graph relation and which can use reviewed source excerpts.
+2. Identify official or original sources and the dates, versions or commits that delimit the answers. Write a brief with the domain and seed sources. Record where permission or a missing primary source blocks evidence. For a paper and its implementation, pin the arXiv version and the linked repository commit.
+3. Specify the first build with `scout`, exact evidence review, then an import via the existing consumer entry point. For an NLKE workspace, use `nlke --state STATE install PACK`. If a consumer expects entities or relations, model those through its supported format and check the normal query route. The wiki expedition pack contains reviewed passages and claims.
+4. Define an independent acceptance set with supported, partial and outside-scope questions. Check a fresh offline query, reopen each cited excerpt and verify the published graph or application answer when requested. Keep the source brief, portable pack, pack revision and consumer import receipt together.
+
+## Enrich an existing project
+
+1. Record the current project, consumer route, pack file or pack ID, active revision, and rollback target. Capture one failing question verbatim, what should answer it, and known-good questions for surrounding coverage. Replay the failure on the current surface and save the observed answer before changing anything.
+2. Trace the failing question in order. Check exact supporting passages and source revisions first. Then inspect which records or claims retrieval considered, which the ranker kept or dropped, and what the final answer or abstention asserted. For a wiki expedition, use `ask-pack PACK --question QUESTION --trace`, or set `trace: true` on the corresponding MCP tool. The trace shows available evidence and gaps, candidate claim IDs with specificity, unmatched groups or exclusions, selected IDs, related excerpts and the final answer state. For another consumer, use that consumer's own evidence and retrieval diagnostics.
+3. Make the smallest change that addresses the observed cause. Missing evidence calls for a reviewed excerpt. A present but unmatched claim calls for checking question terms or consumer routes. A retrieved but discarded record calls for inspecting rank order. An adequate selected record with a wrong answer calls for checking how the consumer composes or cites its answer. Avoid papering over unsupported answers with new claim routes.
+4. Stage the merged brief with `enrich BRIEF --baseline PACK --output CANDIDATE --retain-question QUESTION`. Keep the prior records, sources and reviewed claims, add the new evidence and claim, and repeat `--retain-question` for known-good answers. Inspect deliberately changed or expired source material through the separate `refresh` workflow and review any lost coverage. Reuse the existing importer in an isolated state and capture its receipt. For NLKE, update with `nlke --state STATE install CANDIDATE --previous BASELINE_REVISION`. Roll back by installing the saved baseline with `--previous CANDIDATE_REVISION`. Use the current head from the consumer's receipt for either operation.
+5. Replay the original failure, known-good questions, and gaps on the candidate. Reopen cited passages. Compare the consumer results and preserve the baseline for rollback. Where `pack-verify` is available, use its portable conversation exam with independently declared evidence for broader coverage.
+
+## Handoff
+
+Give the next operator the intended outcome, scope decisions and their reasons, the real brief and pack paths or exact revision IDs, the consumer and importer command, and the questions or decisions still open. List completed checks and their results and label any checks still to run. For an enrichment, include the failing question, observed failure stage, prior and candidate revisions, what the replay retained or gained, and the supported rollback procedure.

@@ -10,7 +10,9 @@ For a city landmark use club → based_in → city and monument → located_in �
 
 First establish the relationship from the sentence and its subject. Then identify each target in the destination scope. An unlinked name can support an edge. Obtain aliases from independently established identities. A link to an event or a shared name alone cannot settle an endpoint.
 
-For a recording proposal, each declared entity can carry an input-only `aliases` array. For each target in the sentence, submit one claim with `target_label` copied from the pinned passage. A unique label or alias binds the exported object ID. Multiple or missing matches produce an individual review claim and named gap. An independently verified explicit object ID can disambiguate eligible candidates. All claims retain the same original passage when a sentence enumerates several targets. The exported bundle still uses schema 1.
+For a recording proposal, each declared entity can carry verified aliases. The export preserves these for later search. For each target in the sentence, submit one claim with `target_label` copied from the pinned passage. A unique label or alias binds the exported object ID. Multiple or missing matches produce an individual review claim and named gap. An independently verified explicit object ID can disambiguate eligible candidates. All claims retain the same original passage when a sentence enumerates several targets.
+
+New source records carry `origin_group`. Wikipedia uses the language and page ID across revisions. Primary captures use the inspected URL without its fragment. Multiple excerpts from that origin represent one known source. Searchable titles, section paths, dates and aliases supplement the verbatim excerpt. Use the pinned passage for verification.
 
 For example, given a destination entity named “FC Internazionale Milano” with verified alias “Inter”, record the rivalry stated by Milan’s article using target_label “Inter”. Inspect the published rival ID, revision and passage. On an isolated import, reverse publication and verify the original citation is still readable.
 

@@ -19,5 +19,5 @@ def primary_source(metadata, passage, document):
         date.fromisoformat(published)
     if not passage or len(passage) > 1500 or passage not in document:
         raise ValueError("Excerpt must match the saved publisher document")
-    return dict(source, type="primary", published=published, passage=passage,
+    return dict(source, type="primary", origin_group=source["url"].split("#")[0], published=published, passage=passage,
                 sha256=sha256(passage.encode("utf-8")).hexdigest())

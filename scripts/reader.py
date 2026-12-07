@@ -1,10 +1,15 @@
 """Anonymous MediaWiki reader. Page titles identify candidates; revisions identify evidence."""
 
 import json
+from hashlib import sha256
+from contextlib import closing, contextmanager
+from email.utils import parsedate_to_datetime
+import sqlite3
 import subprocess
 from pathlib import Path
 import re
 import time
+from contextvars import ContextVar
 from datetime import datetime, timezone
 from urllib.parse import urlencode, quote
 from urllib.request import Request, urlopen
@@ -13,6 +18,84 @@ from html.parser import HTMLParser
 from dataclasses import dataclass, field
 
 VERSION = "0.3.0"
+deadline = ContextVar("research_deadline", default=None)
+rate_store = ContextVar("research_rate_store", default=None)
+
+
+@contextmanager
+def document_lock(root, key):
+    locks = Path(root) / "capture-locks"
+    locks.mkdir(parents=True, exist_ok=True)
+    with closing(
+        sqlite3.connect(
+            locks / sha256(key.encode()).hexdigest(), timeout=remaining(180)
+        )
+    ) as lock, lock:
+        lock.execute("begin immediate")
+        yield
+
+
+@contextmanager
+def provider_slot(host, root=None):
+    """Share request spacing and provider backoff between processes using one state directory."""
+    root = root if root is not None else rate_store.get()
+    if root is None:
+        yield
+        return
+    provider = (
+        "wikimedia" if host.endswith((".wikipedia.org", ".wikidata.org")) else host
+    )
+    spacing = 2.5 if provider == "wikimedia" else 1.0
+    with closing(
+        sqlite3.connect(Path(root) / "providers.sqlite", timeout=remaining(90))
+    ) as db:
+        db.execute(
+            "create table if not exists slots(provider text primary key, next real)"
+        )
+        while True:
+            with db:
+                db.execute("begin immediate")
+                row = db.execute(
+                    "select next from slots where provider=?", (provider,)
+                ).fetchone()
+                current = time.time()
+                wait = row[0] - current if row else 0
+                if wait <= 0:
+                    db.execute(
+                        "insert or replace into slots values (?,?)",
+                        (provider, current + spacing),
+                    )
+                    break
+            time.sleep(remaining(wait))
+        try:
+            yield
+        except HTTPError as exc:
+            if exc.code in (429, 503):
+                delay = exc.headers.get("Retry-After", "5")
+                try:
+                    until = (
+                        time.time() + int(delay)
+                        if delay.isdigit()
+                        else parsedate_to_datetime(delay).timestamp()
+                    )
+                except (ValueError, TypeError):
+                    until = time.time() + 5
+                with db:
+                    db.execute(
+                        "update slots set next=max(next, ?) where provider=?",
+                        (until, provider),
+                    )
+            raise
+
+
+def remaining(maximum):
+    end = deadline.get()
+    if end is None:
+        return maximum
+    left = end-time.monotonic()
+    if left <= 0:
+        raise TimeoutError("Research time budget reached. Resume the saved job.")
+    return min(left,maximum)
 
 
 def now():
@@ -33,14 +116,14 @@ def fetch(language, **params):
     )
     for attempt in range(3):
         try:
-            with urlopen(request, timeout=25) as response:
+            with provider_slot(f"{language}.wikipedia.org"), urlopen(request, timeout=remaining(25)) as response:
                 data = response.read(12_000_001)
             if len(data) > 12_000_000:
                 raise ValueError("Page exceeds the per-request limit")
             result = json.loads(data)
             error = result.get("error", {})
             if error.get("code") == "maxlag" and attempt < 2:
-                time.sleep(5)
+                time.sleep(remaining(5))
                 continue
             if error:
                 raise ValueError(error.get("info", "Wikipedia API error"))
@@ -54,7 +137,7 @@ def fetch(language, **params):
                 or int(wait) > 30
             ):
                 raise
-            time.sleep(int(wait))
+            time.sleep(remaining(int(wait)))
 
 
 def resolve(title, language):
@@ -176,11 +259,99 @@ class ArticleHTML(HTMLParser):
 def passages(html):
     root = ArticleHTML(html).root
     section, anchor = "Lead", ""
+    headings = {}
+    locations = {}
+    for table_index, table in enumerate(n for n in root.elements() if n.tag == "table"):
+        caption = next(
+            (
+                c.text()
+                for c in table.children
+                if isinstance(c, Element) and c.tag == "caption"
+            ),
+            "",
+        )
+        groups = [
+            table,
+            *(
+                g
+                for g in table.children
+                if isinstance(g, Element) and g.tag in ("thead", "tbody", "tfoot")
+            ),
+        ]
+        headers, spans, last_header = {}, {}, False
+        for row_index, row in enumerate(
+            r
+            for group in groups
+            for r in group.children
+            if isinstance(r, Element) and r.tag == "tr"
+        ):
+            cells = [
+                c
+                for c in row.children
+                if isinstance(c, Element) and c.tag in ("th", "td")
+            ]
+            header = bool(cells) and all(c.tag == "th" for c in cells)
+            if header and not last_header:
+                headers.clear()
+            last_header = header
+            columns, occupied = [], dict(spans)
+            spans = {i: n - 1 for i, n in spans.items() if n > 1}
+            pos = 0
+            for cell in cells:
+                while pos in occupied:
+                    pos += 1
+
+                def extent(key):
+                    value = cell.attrs.get(key, "1")
+                    return (
+                        min(int(value), 100)
+                        if re.fullmatch(r"[1-9]\d{0,2}", value)
+                        else 1
+                    )
+
+                width = extent("colspan")
+                for i in range(pos, pos + width):
+                    if header:
+                        headers[i] = " / ".join(
+                            filter(None, (headers.get(i), cell.text()))
+                        )
+                    if extent("rowspan") > 1:
+                        spans[i] = extent("rowspan") - 1
+                columns.append(
+                    {
+                        "headers": list(
+                            dict.fromkeys(
+                                headers.get(i, "") for i in range(pos, pos + width)
+                            )
+                        ),
+                        "value": cell.text(),
+                        "tag": cell.tag,
+                    }
+                )
+                pos += width
+            locations[id(row)] = dict(
+                caption=caption,
+                table_index=table_index,
+                row_index=row_index,
+                row_label=next(
+                    (c.text() for c in cells if c.tag == "th" and not header), ""
+                ),
+                infobox="infobox" in table.classes(),
+                cells=columns,
+                notes=[
+                    {"label": n.text(), "href": n.attrs["href"]}
+                    for n in row.elements()
+                    if n.tag == "a" and "#cite_note" in n.attrs.get("href", "")
+                ],
+            )
     result = []
     for node in root.elements():
         if re.fullmatch("h[1-6]", node.tag):
             section = node.text()
             anchor = node.attrs.get("id", section.replace(" ", "_"))
+            level = int(node.tag[1])
+            headings = {k: v for k, v in headings.items() if k < level}
+            headings[level] = section
         if node.tag not in ("p", "tr", "li"):
             continue
         cells = [
@@ -196,6 +367,9 @@ def passages(html):
                 section=section,
                 anchor=anchor,
                 text=text,
+                path=list(headings.values()),
+                **({"table": locations[id(node)]} if id(node) in locations else {}),
+                tag=node.tag,
                 links=[
                     dict(label=v.text(), href=v.attrs["href"])
                     for v in node.elements()
@@ -208,10 +382,17 @@ def passages(html):
 
 def pinned(page):
     helper = Path(__file__).resolve().parents[1] / "mcp/read-revision.mjs"
-    result = subprocess.run(["node", str(helper), page["title"], str(page["revision"]), page["language"]],
-                            text=True, capture_output=True, timeout=90)
+    result = subprocess.run(
+        ["node", str(helper), page["title"], str(page["revision"]), page["language"]],
+        text=True,
+        capture_output=True,
+        timeout=90,
+    )
     if result.returncode:
-        raise ValueError("MediaWiki MCP read failed. Check npm ci --prefix mcp and retry the job. " + result.stderr[-600:])
+        raise ValueError(
+            "MediaWiki MCP read failed. Check npm ci --prefix mcp and retry the job. "
+            + result.stderr[-600:]
+        )
     item = json.loads(result.stdout)
     if (item["pageId"], item["revisionId"]) != (page["pageid"], page["revision"]):
         raise ValueError("Pinned revision mismatch")

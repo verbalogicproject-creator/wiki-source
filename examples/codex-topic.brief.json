@@ -1,0 +1,23 @@
+{
+  "format": 1,
+  "id": "codex-extension-notes",
+  "title": "Codex extension source notes",
+  "domain": "Codex extend skills plugins hooks MCP tools customization configuration supported surfaces",
+  "sources": [
+    {
+      "provider": "openai",
+      "url": "https://learn.chatgpt.com/docs/build-skills.md",
+      "title": "OpenAI · Build skills"
+    },
+    {
+      "provider": "openai",
+      "url": "https://learn.chatgpt.com/docs/hooks.md",
+      "title": "OpenAI · Hooks"
+    },
+    {
+      "provider": "openai",
+      "url": "https://learn.chatgpt.com/docs/extend/mcp.md",
+      "title": "OpenAI · Model Context Protocol"
+    }
+  ]
+}

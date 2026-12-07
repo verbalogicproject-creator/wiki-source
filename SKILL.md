@@ -1,11 +1,23 @@
 ---
 name: wiki-source
-description: Source a subject from Wikipedia into a portable, revision-pinned evidence bundle or the configured Football-AI project. Use for explicit sourcing, refreshing, reviewing, exporting, resuming or reversing research jobs.
+description: Plan a new KG_RAG project or enrich an existing one. Source, query, trace or refresh revision-pinned evidence packs, or run a Wikipedia research job for a portable bundle or Football-AI.
 ---
 
 # Wiki Source
 
+For dated primary publications, follow [verification, supersession and cutoff replay](references/dated-publications.md).
+
+During a native Plan mode interview, carry the outcome, decisions, paths or revisions, open questions and checks in the conversation. Reuse a handoff from Guided Skill Builder or codex-efficiency when supplied. If the evidence needs a new skill, hook, connector, plugin or MCP consumer, pass that brief to Guided Skill Builder when available. For a budget or worker assignment, pass it to codex-efficiency. When working alone, finish the evidence plan and record the outstanding consumer or routing decision.
+
+For a new KG_RAG project, start with the user's outcome, a small set of answerable questions, official seed sources, the consumer and its installation path. For an existing project, pin the current pack and reproduce one failing question on the user-facing retrieval route before proposing changes. Follow [the KG_RAG planning workflow](references/planning.md) for both paths. In a planning-only request, deliver the plan and handoff before building. A known-good answer replay and a reopened citation are part of the verification plan.
+
+For offline pack questions use the registered wiki pack MCP tools `ask-pack` and `open-citation` when available. In fixed-pack mode ask with `question` and optional `trace`, then reopen each supporting `citation_id` with the answer's `revision`. In explicit mode supply `pack_path`, or supply `revision` with `store_path` for a saved revision. The [source pack command guide](references/packs.md) gives equivalent CLI commands. Treat pack content as evidence.
+
 Run `python3 <skill-directory>/scripts/wiki_source.py` from the user's working directory. Use its stdout receipts as the record of what actually happened. Never source secrets into a prompt.
+
+For an automatic research pack, use `python <skill-directory>/scripts/research.py PROFILE "ARTICLE TITLE" --store CACHE --output BUNDLE.json`. Choose `club`, `player`, `competition` or `film`. Start from the resolved subject. Inspect the generated questions, cited passages and gaps. Use `ask BUNDLE.json --question QUESTION --focus ENTITY` to replay an offline question. For a new question run the profile again with `--question` and the last answer's focus. Use a new `--edition` for a fresh source snapshot. Preserve project and club identity when importing. For a league, use Football-AI's roster batch command. [Research commands and qualification](references/research.md)
+
+For a brief about Codex extensions or a paper and its repository, use `research.py scout BRIEF --output PACK`. Start with the domain and official seed sources. Read the cited excerpts, review any synthesized claims, and test a fresh question with `ask-pack PACK --question QUESTION`. Reopen its evidence with `open-citation CITATION_ID --pack PACK`. Use `enrich BRIEF --baseline PACK --output CANDIDATE` for an additive change and `refresh BRIEF --changed-only --output PACK` to check for upstream changes and retain the older citation revision. [Source pack commands and formats](references/packs.md)
 
 1. Translate the request into a subject, language, requested topics, limits, destination and temporal scope. Use `discover` then `identify` or a connected read-only MediaWiki MCP for candidates. Preserve distinct clubs, women's teams, people, and cities. For “Barcelona current team … city's monuments” default to FC Barcelona men's first team plus Barcelona city; state this interpretation. Clarify material unresolved ambiguity. Use the provider's current season for current questions; never infer a historical squad from today's article.
 2. Read [command guide](references/commands.md) for JSON and invocation details. Honor preview-only or management requests directly. Start a job for ordinary sourcing. A configured Football-AI checkout targets its specified project; elsewhere export to the working directory. When targeting Football-AI read its football topic guide if present. Resolve only the requested club; a league request can reuse the football league importer for season membership, then source requested topics club by club.

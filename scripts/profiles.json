@@ -1,0 +1,172 @@
+{
+  "club": {
+    "rows": [{
+      "requires": ["date", "home", "away", "score"],
+      "question": "What was the score when {home} hosted {away} on {date}?",
+      "answer": "score",
+      "topic": "match_result"
+    }],
+    "fields": {
+      "Founded": "When was the club founded?",
+      "Ground": "Where do we play?",
+      "Nickname": "What is our nickname?",
+      "Nickname(s)": "What is our nickname?"
+    },
+    "sections": [
+      "history",
+      "support",
+      "rivalries",
+      "grounds",
+      "honours"
+    ],
+    "follow": [
+      "babes",
+      "derby",
+      "treble",
+      "rivalry",
+      "final"
+    ],
+    "group_definition": "\\b(group of footballers|group of players|team of young players)\\b",
+    "followups": [
+      [
+        "\\b(won|champions)\\b",
+        "What did they win?"
+      ],
+      [
+        "\\b(named|nicknamed|nickname)\\b",
+        "Where did the name come from?"
+      ],
+      [
+        "\\b(other notable|members included)\\b",
+        "Who else was in that team?"
+      ]
+    ],
+    "stories": [
+      {
+        "topic": "historical_fixtures",
+        "target": "(?i)\\b(final|derby|cup)\\b",
+        "evidence": "\\b(won|defeated|lost|drew|beat)\\b",
+        "question": "What happened in the {target} for {subject}?"
+      },
+      {
+        "topic": "people",
+        "target": "^[A-Z][a-z]+ [A-Z][a-z]+$",
+        "evidence": "\\b(scored|captain|appointed|managed)\\b",
+        "question": "What does the history of {subject} say about {target}?"
+      }
+    ]
+  },
+  "player": {
+    "fields": {
+      "Position": "What position did they play?",
+      "Position(s)": "What positions did they play?",
+      "Place of birth": "Where were they born?"
+    },
+    "sections": [
+      "club career",
+      "international career",
+      "style of play",
+      "early life",
+      "honours"
+    ],
+    "follow": [
+      "final",
+      "cup",
+      "derby"
+    ],
+    "rows": [
+      {
+        "requires": [
+          "competition",
+          "season",
+          "goals"
+        ],
+        "question": "How many goals in {competition} in {season}?",
+        "answer": "goals",
+        "topic": "goals"
+      }
+    ]
+  },
+  "competition": {
+    "fields": {
+      "Founded": "When was the competition founded?",
+      "Organising body": "Who organizes the competition?",
+      "Region": "Where is it played?"
+    },
+    "sections": [
+      "history",
+      "format",
+      "qualification",
+      "final"
+    ],
+    "follow": [
+      "final",
+      "trophy",
+      "qualification"
+    ],
+    "rows": [
+      {
+        "requires": [
+          "season",
+          "winner",
+          "runner up"
+        ],
+        "question": "Who won in {season}?",
+        "answer": "winner",
+        "topic": "winners"
+      },
+      {
+        "requires": [
+          "season",
+          "winner",
+          "runner up"
+        ],
+        "question": "Who finished runner-up in {season}?",
+        "answer": "runner up",
+        "topic": "finalists"
+      }
+    ]
+  },
+  "film": {
+    "credits": [{"section":"cast","separator":" as ","question":"Who played {role}?","topic":"portrayals"}],
+    "fields": {
+      "Directed by": "Who directed the film?",
+      "Starring": "Who is credited in the cast?",
+      "Release dates": "When was it released?",
+      "Release date": "When was it released?"
+    },
+    "sections": [
+      "cast",
+      "release",
+      "production",
+      "screening"
+    ],
+    "follow": [
+      "festival",
+      "premiere",
+      "screening"
+    ],
+    "rows": [
+      {
+        "requires": [
+          "role",
+          "actor"
+        ],
+        "question": "Who played {role}?",
+        "answer": "actor",
+        "topic": "portrayals"
+      },
+      {
+        "requires": [
+          "film",
+          "date",
+          "time"
+        ],
+        "question": "When does {film} screen on {date}?",
+        "aliases": ["When does {film} screen?"],
+        "answer": "time",
+        "topic": "screenings"
+      }
+    ]
+  }
+}

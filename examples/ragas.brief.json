@@ -1,0 +1,73 @@
+{
+  "format": 1,
+  "id": "ragas-paper-to-code",
+  "title": "Ragas paper to repository",
+  "domain": "Reference-free retrieval augmented generation evaluation and the implementation linked by the Ragas paper.",
+  "sources": [
+    {
+      "provider": "arxiv",
+      "paper": "2309.15217v2",
+      "title": "Ragas: Automated Evaluation of Retrieval Augmented Generation",
+      "passages": [
+        {
+          "id": "paper-approach",
+          "name": "Reference-free evaluation",
+          "section": "Abstract",
+          "anchor": "abstract1.1",
+          "text": "a framework for reference-free evaluation of Retrieval Augmented Generation (RAG) pipelines"
+        },
+        {
+          "id": "paper-repository",
+          "name": "Ragas repository cited by the paper",
+          "section": "Introduction",
+          "anchor": "footnote1",
+          "text": "Ragas is available at https://github.com/explodinggradients/ragas."
+        }
+      ]
+    },
+    {
+      "provider": "github",
+      "repo": "vibrantlabsai/ragas",
+      "paper_repo": "explodinggradients/ragas",
+      "commit": "8c63f10d500c44efbf24fdb9e2920de2104c321c",
+      "path": "README.md",
+      "from_paper": "2309.15217v2",
+      "title": "Ragas repository · README",
+      "passages": [
+        {
+          "id": "repo-rag-template",
+          "name": "Ragas quickstart command",
+          "section": "Clone a Complete Example Project",
+          "anchor": "clone-a-complete-example-project",
+          "text": "ragas quickstart rag_eval -o ./my-project"
+        }
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "id": "paper-to-repo",
+      "match": [["ragas", "reference free", "rag paper"], ["repository", "repo", "github", "implementation", "quickstart", "template", "code"]],
+      "answer": "The Ragas paper presents reference-free RAG evaluation and links its authors' Ragas repository. The repository's pinned README gives the RAG evaluation quickstart command: ragas quickstart rag_eval -o ./my-project.",
+      "evidence": ["paper-approach", "paper-repository", "repo-rag-template"]
+    },
+    {
+      "id": "study-goal",
+      "match": [["ragas", "reference free"], ["evaluation", "evaluate", "goal", "approach"]],
+      "exclude": ["repository", "repo", "github", "implementation", "quickstart", "template", "code", "command"],
+      "answer": "The paper presents Ragas as a framework for reference-free evaluation of retrieval-augmented generation pipelines.",
+      "evidence": ["paper-approach"]
+    },
+    {
+      "id": "start-template",
+      "match": [
+        ["template", "quickstart", "example", "rag eval", "rag evaluation", "evaluation project", "sample project"],
+        ["start", "run", "create", "launch", "clone", "command", "bootstrap", "set up", "initialize", "initialise"],
+        ["template", "quickstart", "ragas", "rag eval", "rag evaluation", "evaluation project"]
+      ],
+      "exclude": ["package", "uninstall", "license", "licence"],
+      "answer": "The pinned README gives this command to start the RAG evaluation example: ragas quickstart rag_eval -o ./my-project.",
+      "evidence": ["repo-rag-template"]
+    }
+  ]
+}

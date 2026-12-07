@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wiki-source-research"
+version = "0.5.0"
+requires-python = ">=3.10"
+
+[project.scripts]
+wiki-research = "wiki_source_research.research:main"
+wiki-pack-mcp = "wiki_source_research.pack_mcp:main"
+
+[tool.setuptools]
+packages = ["wiki_source_research"]
+package-dir = {wiki_source_research = "scripts"}
+
+[tool.setuptools.package-data]
+wiki_source_research = ["profiles.json"]

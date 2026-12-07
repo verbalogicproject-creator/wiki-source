@@ -128,7 +128,9 @@ def evidence(db, job, title, index, passage):
         raise ValueError("Passage must match the pinned source exactly")
     result = dict(
         page,
+        origin_group=f"wikipedia:{page['language']}:{page['pageid']}",
         section=block["section"],
+        location={k:block[k] for k in ("path","anchor","table") if k in block},
         passage=passage,
         url=page["url"] + ("#" + quote(block["anchor"]) if block["anchor"] else ""),
     )
@@ -221,7 +223,8 @@ def record(db, job, spec, topic, proposal):
     if len(claims) > spec["limits"].get(topic, 500):
         raise ValueError("Topic limit exceeded")
     result = dict(
-        entities=[dict(id=k, label=v) for k, v in entities.items()],
+        entities=[dict(id=e["id"], label=e["label"], aliases=e.get("aliases", []))
+                  for e in proposal.get("entities", [])] + [spec["subject"]],
         claims=claims,
         gaps=gaps,
     )
@@ -237,10 +240,13 @@ def bundle(db, job, spec):
     if missing:
         raise ValueError("Unfinished topics: " + ", ".join(sorted(missing)))
     entities = {spec["subject"]["id"]: spec["subject"]["label"]}
+    entity_aliases = {}
     claims, gaps = [], []
     for name in spec["topics"]:
         part = json.loads(rows[name])
         entities.update((e["id"], e["label"]) for e in part["entities"])
+        for entity in part["entities"]:
+            entity_aliases.setdefault(entity["id"], set()).update(entity.get("aliases", []))
         claims.extend(part["claims"])
         gaps.extend(part["gaps"])
     mixed = any(c["source"].get("type") == "primary" for c in claims) or any(
@@ -254,7 +260,7 @@ def bundle(db, job, spec):
         subject=spec["subject"],
         destination=spec.get("destination"),
         topics=spec["topics"],
-        entities=[dict(id=k, label=v) for k, v in entities.items()],
+        entities=[dict(id=k, label=v, **({"aliases": sorted(entity_aliases[k])} if entity_aliases.get(k) else {})) for k, v in entities.items()],
         claims=claims,
         gaps=gaps,
         extractor_version=VERSION,
